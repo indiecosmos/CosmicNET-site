@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CosmicNET — Connecting Alberta's Backcountry, One Node at a Time</title>
+<meta name="description" content="CosmicNET is a free, community-built Meshtastic network expanding resilient, off-grid communication across Alberta's foothills and mountains — with search & rescue support, strong privacy, and no subscriptions, ever.">
+
+<link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- =================== NAV =================== -->
+<header class="nav" id="siteNav">
+  <div class="container">
+    <a href="#top" class="nav-brand">
+      <img src="assets/images/logo.svg" alt="CosmicNET">
+    </a>
+    <nav class="nav-links">
+      <a href="#sar">Search &amp; Rescue</a>
+      <a href="#privacy">Privacy &amp; Security</a>
+      <a href="#map">Coverage Map</a>
+      <a href="#join">Join</a>
+      <a href="#learn">Learn</a>
+      <a href="#volunteer">Volunteer</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#join" class="btn -outline-dark">Get Started</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- =================== HERO =================== -->
+<section class="hero" id="top">
+  <div class="container">
+    <div class="hero-copy">
+      <span class="eyebrow">Free · Community‑Built · Alberta Foothills &amp; Rockies</span>
+      <h1>Connecting Alberta's <em>backcountry</em>, one node at a time.</h1>
+      <p class="lead">CosmicNET is a free, community-driven Meshtastic network expanding resilient, long‑range communication across Cochrane, the Bow Valley, Livingstone, and beyond — built for the moments when cell service runs out and you still need to reach someone.</p>
+      <div class="btn-row">
+        <a href="#join" class="btn -primary">Get Started</a>
+        <a href="#map" class="btn -ghost">Explore Coverage</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><span class="n">$0</span><span class="l">Cost, forever</span></div>
+        <div class="hero-stat"><span class="n">5</span><span class="l">Regions in progress</span></div>
+        <div class="hero-stat"><span class="n">AES‑256</span><span class="l">Channel encryption</span></div>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <svg class="hero-mesh-svg" viewBox="0 0 560 420" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="linkGradient" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#27D3FF"/>
+            <stop offset="100%" stop-color="#2E8B57"/>
+          </linearGradient>
+        </defs>
+
+        <!-- back ridge -->
+        <path class="mesh-ridge -back" d="M0 300 L60 250 L110 280 L170 210 L230 260 L290 200 L350 250 L410 190 L470 240 L520 210 L560 260 L560 420 L0 420 Z"/>
+        <!-- front ridge -->
+        <path class="mesh-ridge" d="M0 340 L50 300 L100 330 L160 270 L220 310 L280 260 L330 300 L400 250 L450 290 L510 260 L560 300 L560 420 L0 420 Z"/>
+
+        <!-- links between nodes -->
+        <path class="mesh-link" d="M100 330 Q160 260 230 260" />
+        <path class="mesh-link" d="M230 260 Q290 220 330 300" />
+        <path class="mesh-link" d="M330 300 Q380 240 450 290" />
+        <path class="mesh-link" d="M450 290 Q490 250 510 260" />
+        <path class="mesh-link" d="M230 260 Q250 180 330 300" stroke-dasharray="2 6" opacity="0.3" />
+
+        <!-- nodes -->
+        <g class="mesh-node -amber" transform="translate(100,330)">
+          <circle class="ring" r="6"/><circle class="core" r="5"/>
+        </g>
+        <g class="mesh-node" transform="translate(230,260)">
+          <circle class="ring" r="6"/><circle class="core" r="5"/>
+        </g>
+        <g class="mesh-node -green" transform="translate(330,300)">
+          <circle class="ring" r="6"/><circle class="core" r="5"/>
+        </g>
+        <g class="mesh-node" transform="translate(450,290)">
+          <circle class="ring" r="6"/><circle class="core" r="5"/>
+        </g>
+        <g class="mesh-node -amber" transform="translate(510,260)">
+          <circle class="ring" r="6"/><circle class="core" r="5"/>
+        </g>
+
+        <!-- traveling packet -->
+        <circle class="mesh-packet" r="3.4">
+          <animateMotion dur="4.5s" repeatCount="indefinite"
+            path="M100 330 Q160 260 230 260 Q290 220 330 300 Q380 240 450 290 Q490 250 510 260" />
+        </circle>
+        <circle class="mesh-packet" r="3.4" opacity="0.7">
+          <animateMotion dur="4.5s" begin="2.2s" repeatCount="indefinite"
+            path="M510 260 Q490 250 450 290 Q380 240 330 300 Q290 220 230 260 Q160 260 100 330" />
+        </circle>
+      </svg>
+      <div class="hero-floor"></div>
+    </div>
+  </div>
+</section>
+
+<div class="strip" role="note">
+  <div class="container">
+    <span>No <b>subscriptions</b></span>
+    <span>No <b>account fees</b></span>
+    <span>No <b>paywalls</b></span>
+    <span>Interoperates with <b>neighboring mesh communities</b></span>
+  </div>
+</div>
+
+<!-- =================== MISSION =================== -->
+<section class="section" id="mission">
+  <div class="container two-col">
+    <div class="reveal">
+      <span class="eyebrow">Mission</span>
+      <h2>One interconnected mesh, free forever.</h2>
+      <p style="color:var(--color-ink-soft); font-size:1.05rem; margin-top:16px;">
+        CosmicNET is designed to expand resilient, long-range communication throughout Alberta's foothills and mountains. Every new node strengthens the network for everyone — whether you're hiking, camping, off-roading, skiing, ranching, volunteering, or simply exploring.
+      </p>
+      <p style="color:var(--color-ink-soft); font-size:1.05rem; margin-top:16px;">
+        Rather than replacing existing networks, CosmicNET is built to interoperate with surrounding Meshtastic communities, so messages can hop naturally between regions whenever coverage allows — connecting Cochrane, Calgary, the Bow Valley, Kananaskis, Livingstone, and future communities into one larger mesh.
+      </p>
+    </div>
+    <div class="reveal">
+      <div class="chip-cloud">
+        <span class="chip">Hiking</span>
+        <span class="chip">Camping</span>
+        <span class="chip">Backcountry skiing</span>
+        <span class="chip">Hunting</span>
+        <span class="chip">Fishing</span>
+        <span class="chip">Off-roading</span>
+        <span class="chip">Mountain biking</span>
+        <span class="chip">SAR volunteers</span>
+        <span class="chip">Ranching</span>
+        <span class="chip">Rural communities</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== WHY COSMICNET =================== -->
+<section class="section -alt" id="why">
+  <div class="container">
+    <div class="section-head -center reveal">
+      <span class="eyebrow" style="justify-content:center;">Why CosmicNET</span>
+      <h2>Built for the places cell towers don't reach.</h2>
+      <p>Four ideas anchor everything on this network.</p>
+    </div>
+    <div class="grid -cols-4 reveal">
+      <div class="card">
+        <div class="icon">📡</div>
+        <h3>Community powered</h3>
+        <p>Every node improves coverage for everyone else. The network grows naturally as more people participate.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🏔️</div>
+        <h3>Built for adventure</h3>
+        <p>Designed for hikers, campers, backcountry skiers, hunters, anglers, off-roaders, riders, ranchers, and SAR volunteers alike.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🛰️</div>
+        <h3>Long range</h3>
+        <p>Messages automatically hop through nearby nodes to travel far beyond the range of a single radio.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🤝</div>
+        <h3>Connected communities</h3>
+        <p>Designed to connect with neighboring Meshtastic regions rather than exist as an isolated network.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== SEARCH & RESCUE (prominent) =================== -->
+<section class="section" id="sar">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow -amber">Search &amp; Rescue Support</span>
+      <h2>Another layer of communication when cell service disappears.</h2>
+      <p>One of CosmicNET's biggest goals is making resilient communication more accessible for everyday outdoor users — not replacing professional SAR systems, but adding a useful layer when there's no signal left.</p>
+    </div>
+
+    <div class="emph reveal">
+      <div>
+        <div class="scenario-card">
+          <strong>Picture this:</strong> a family hiking in Kananaskis loses cell service, but still has Meshtastic-enabled radios or phones connected to small LoRa devices. If enough community nodes exist along ridges, cabins, farms, or nearby users, short messages and GPS positions may hop across the mesh to reach someone who can help.
+        </div>
+        <ul class="use-list">
+          <li>Reporting a non-life-threatening emergency</li>
+          <li>Coordinating separated hiking groups</li>
+          <li>Sharing GPS locations</li>
+          <li>Requesting assistance from nearby users</li>
+          <li>Informing family you're delayed</li>
+          <li>Relaying messages through mountain infrastructure</li>
+        </ul>
+        <div class="disclaimer">
+          <strong>CosmicNET is not an emergency dispatch system</strong> and cannot guarantee message delivery. Treat it as an additional tool alongside proper trip planning, satellite messengers, PLBs, or other safety equipment where appropriate.
+        </div>
+      </div>
+      <div class="emph-panel -navy">
+        <span class="eyebrow -amber">Signal reality in the Rockies</span>
+        <h4>Where cell coverage typically ends</h4>
+        <p style="margin-top:10px;">Cellular coverage drops off fast once you're past highway corridors and into ridgelines, valleys, and backcountry trailheads — exactly where a mesh network of community nodes is most useful.</p>
+        <div style="margin-top:22px; display:grid; gap:10px;">
+          <div class="channel-tag">🚫 Cell service — ends at trailheads &amp; ridgelines</div>
+          <div class="channel-tag">📡 Meshtastic mesh — hops node to node, no towers required</div>
+          <div class="channel-tag">🛰️ PLB / satellite messenger — recommended as a backup for true emergencies</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== PRIVACY & SECURITY (prominent) =================== -->
+<section class="section -dark" id="privacy">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow -on-dark">Privacy &amp; Security</span>
+      <h2>You don't give up your privacy to join.</h2>
+      <p>Privacy is one of Meshtastic's strongest features — CosmicNET is built to preserve it, not work around it.</p>
+    </div>
+
+    <div class="emph reveal">
+      <div>
+        <h4>Flexible, per-channel encryption</h4>
+        <p style="margin:10px 0 18px;">Choose how you communicate. Each channel can carry its own encryption key, so only people who hold the correct key can read those messages.</p>
+        <div class="channel-grid">
+          <div class="channel-tag">Public community</div>
+          <div class="channel-tag">Private groups</div>
+          <div class="channel-tag">Family channels</div>
+          <div class="channel-tag">Club channels</div>
+          <div class="channel-tag">Search team channels</div>
+          <div class="channel-tag">Personal encrypted</div>
+        </div>
+      </div>
+      <div>
+        <h4>Strong, standards-based encryption</h4>
+        <p style="margin:10px 0 18px;">Meshtastic uses modern symmetric encryption — currently AES‑256 — to protect channel traffic. Without the correct channel key, messages can't be read by other users on the network, even ones relaying the packets.</p>
+        <div class="enc-diagram">
+          <div class="enc-node -you"><div class="dot">🔒</div>You</div>
+          <div class="enc-arrow">⟶ ⟶</div>
+          <div class="enc-node -relay"><div class="dot">📶</div>Relay node<br>(forwards only)</div>
+          <div class="enc-arrow">⟶ ⟶</div>
+          <div class="enc-node -them"><div class="dot">🔓</div>Channel key<br>holders</div>
+        </div>
+        <p style="font-size:0.85rem;">Relay nodes simply forward encrypted packets — they generally cannot decrypt contents unless they also hold the channel key.</p>
+      </div>
+    </div>
+
+    <div class="grid -cols-2 reveal" style="margin-top:40px;">
+      <div class="card" style="background:var(--color-deep-space-2); border-color:rgba(255,255,255,0.1);">
+        <div class="icon" style="background:rgba(46,139,87,0.18); color:var(--color-alpine-green);">🎚️</div>
+        <h3 style="color:white;">User choice</h3>
+        <p style="color:var(--color-on-dark-soft);">CosmicNET encourages both open community communication and private encrypted communication. You decide what fits your needs.</p>
+      </div>
+      <div class="card" style="background:var(--color-deep-space-2); border-color:rgba(255,255,255,0.1);">
+        <div class="icon" style="background:rgba(246,166,35,0.18); color:var(--color-sunrise-amber);">📍</div>
+        <h3 style="color:white;">Location privacy</h3>
+        <p style="color:var(--color-on-dark-soft);">Choose what you share: live GPS, manual updates, hidden position, device aliases, or anonymous node names. Nothing is forced public.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== COVERAGE MAP =================== -->
+<section class="section" id="map">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow -cyan">Interactive Coverage Map</span>
+      <h2>See the network as it grows.</h2>
+      <p>Repeaters, base stations, portable nodes, solar installations, and known dead zones — all in one map, with layers for terrain, trails, and parks.</p>
+    </div>
+
+    <div class="map-wrap reveal">
+      <div class="map-toolbar">
+        <label class="map-filter -active"><input type="checkbox" checked> Public repeaters</label>
+        <label class="map-filter -active"><input type="checkbox" checked> Infrastructure</label>
+        <label class="map-filter -active"><input type="checkbox" checked> Portable nodes</label>
+        <label class="map-filter"><input type="checkbox"> Offline stations</label>
+        <label class="map-filter"><input type="checkbox"> Planned installations</label>
+      </div>
+      <div class="map-stage">
+        <svg viewBox="0 0 1000 460" preserveAspectRatio="xMidYMid slice">
+          <path d="M0 260 L80 200 L150 240 L230 160 L310 220 L390 150 L470 210 L560 140 L650 200 L740 160 L830 210 L920 170 L1000 210 L1000 460 L0 460 Z" fill="#9FC2B8" opacity="0.55"/>
+          <path d="M0 320 L100 270 L180 310 L260 230 L350 290 L430 220 L520 280 L610 210 L700 270 L790 220 L880 270 L1000 240 L1000 460 L0 460 Z" fill="#7FAE9E" opacity="0.6"/>
+          <path d="M120 260 Q220 210 300 245" stroke="#2E8B57" stroke-width="2" fill="none" opacity="0.6" stroke-dasharray="1 7" stroke-linecap="round"/>
+          <path d="M300 245 Q420 190 520 270" stroke="#2E8B57" stroke-width="2" fill="none" opacity="0.6" stroke-dasharray="1 7" stroke-linecap="round"/>
+          <path d="M520 270 Q620 230 720 255" stroke="#2E8B57" stroke-width="2" fill="none" opacity="0.6" stroke-dasharray="1 7" stroke-linecap="round"/>
+          <path d="M720 255 Q800 235 860 250" stroke="#2E8B57" stroke-width="2" fill="none" opacity="0.4" stroke-dasharray="1 7" stroke-linecap="round"/>
+
+          <circle cx="120" cy="260" r="7" fill="#27D3FF" stroke="#0B1F3A" stroke-width="2"/>
+          <circle cx="300" cy="245" r="8" fill="#F6A623" stroke="#0B1F3A" stroke-width="2"/>
+          <circle cx="520" cy="270" r="7" fill="#27D3FF" stroke="#0B1F3A" stroke-width="2"/>
+          <circle cx="720" cy="255" r="7" fill="#2E8B57" stroke="#0B1F3A" stroke-width="2"/>
+          <circle cx="860" cy="250" r="5" fill="#9FB3CE" stroke="#0B1F3A" stroke-width="2" opacity="0.7"/>
+          <text x="300" y="225" font-family="IBM Plex Mono, monospace" font-size="11" fill="#0B1F3A">Bow Valley Repeater</text>
+          <text x="120" y="285" font-family="IBM Plex Mono, monospace" font-size="10" fill="#0B1F3A" opacity="0.75">Cochrane node</text>
+        </svg>
+        <div class="map-legend">
+          <div class="row"><span class="sw" style="background:#27D3FF;"></span> Community node</div>
+          <div class="row"><span class="sw" style="background:#F6A623;"></span> Base station</div>
+          <div class="row"><span class="sw" style="background:#2E8B57;"></span> Repeater / infrastructure</div>
+          <div class="row"><span class="sw" style="background:#9FB3CE;"></span> Offline / planned</div>
+        </div>
+      </div>
+    </div>
+    <p style="margin-top:16px; font-size:0.85rem; color:var(--color-ink-soft);">Illustrative preview — the live map will render real community-submitted stations via Leaflet + OpenStreetMap.</p>
+  </div>
+</section>
+
+<!-- =================== COVERAGE GOALS / ROADMAP =================== -->
+<section class="section -alt" id="roadmap">
+  <div class="container two-col">
+    <div class="reveal">
+      <span class="eyebrow -cyan">Coverage Goals</span>
+      <h2>One connected Alberta mesh.</h2>
+      <p style="margin-top:14px; color:var(--color-ink-soft);">The long-term vision is a single network stretching across the foothills and mountains, hopping naturally between communities as coverage expands.</p>
+    </div>
+    <div class="roadmap reveal">
+      <div class="rm-item -done"><span class="check">✓</span><span class="place">Cochrane</span><span class="status">live</span></div>
+      <div class="rm-item -done"><span class="check">✓</span><span class="place">Ghost</span><span class="status">live</span></div>
+      <div class="rm-item -done"><span class="check">✓</span><span class="place">Bow Valley</span><span class="status">live</span></div>
+      <div class="rm-item -planned"><span class="check">·</span><span class="place">Banff</span><span class="status">planned</span></div>
+      <div class="rm-item -planned"><span class="check">·</span><span class="place">Bragg Creek</span><span class="status">planned</span></div>
+      <div class="rm-item -planned"><span class="check">·</span><span class="place">Calgary West</span><span class="status">planned</span></div>
+      <div class="rm-item -planned"><span class="check">·</span><span class="place">Kananaskis</span><span class="status">planned</span></div>
+      <div class="rm-item -planned"><span class="check">·</span><span class="place">Livingstone</span><span class="status">planned</span></div>
+      <div class="rm-item -planned"><span class="check">·</span><span class="place">Sundre</span><span class="status">planned</span></div>
+      <div class="rm-item -planned"><span class="check">·</span><span class="place">Nordegg</span><span class="status">planned</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== JOIN =================== -->
+<section class="section" id="join">
+  <div class="container">
+    <div class="section-head -center reveal">
+      <span class="eyebrow">Join the Network</span>
+      <h2>Five steps to your first node.</h2>
+    </div>
+    <div class="steps reveal">
+      <div class="step"><span class="num">01</span><h4>Choose a radio</h4><p>Pick a compatible Meshtastic-supported LoRa device.</p></div>
+      <div class="step"><span class="num">02</span><h4>Install the app</h4><p>Android, iPhone, Windows, macOS, or Linux.</p></div>
+      <div class="step"><span class="num">03</span><h4>Flash firmware</h4><p>Only if your device needs it — most ship ready.</p></div>
+      <div class="step"><span class="num">04</span><h4>Load the config</h4><p>Import the recommended CosmicNET configuration.</p></div>
+      <div class="step"><span class="num">05</span><h4>Join in</h4><p>You're on the mesh — say hello on the community channel.</p></div>
+    </div>
+    <div class="btn-row" style="margin-top:32px; justify-content:center;">
+      <a href="#downloads" class="btn -primary">See downloads</a>
+      <a href="#" class="btn -outline-dark">Printable quick-start guide</a>
+    </div>
+  </div>
+</section>
+
+<!-- =================== DOWNLOADS =================== -->
+<section class="section -alt" id="downloads">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Downloads</span>
+      <h2>Configs, presets, and field references.</h2>
+    </div>
+    <div class="platform-tabs reveal">
+      <span class="ptab -active">Configs</span>
+      <span class="ptab">Apps</span>
+      <span class="ptab">Field guides</span>
+    </div>
+    <div class="dl-table-wrap reveal">
+      <table class="dl-table">
+        <thead><tr><th>Resource</th><th>Type</th><th>Format</th><th></th></tr></thead>
+        <tbody>
+          <tr><td class="name">Default CosmicNET configuration</td><td class="tag">config</td><td>.yaml</td><td><span class="dl-btn">Download</span></td></tr>
+          <tr><td class="name">LongFast profile</td><td class="tag">config</td><td>.yaml</td><td><span class="dl-btn">Download</span></td></tr>
+          <tr><td class="name">LongSlow profile</td><td class="tag">config</td><td>.yaml</td><td><span class="dl-btn">Download</span></td></tr>
+          <tr><td class="name">Outdoor preset</td><td class="tag">config</td><td>.yaml</td><td><span class="dl-btn">Download</span></td></tr>
+          <tr><td class="name">Emergency preset</td><td class="tag">config</td><td>.yaml</td><td><span class="dl-btn">Download</span></td></tr>
+          <tr><td class="name">Developer preset</td><td class="tag">config</td><td>.yaml</td><td><span class="dl-btn">Download</span></td></tr>
+          <tr><td class="name">Printable field cards</td><td class="tag">guide</td><td>.pdf</td><td><span class="dl-btn">Download</span></td></tr>
+          <tr><td class="name">Frequency reference sheet</td><td class="tag">guide</td><td>.pdf</td><td><span class="dl-btn">Download</span></td></tr>
+          <tr><td class="name">Setup manual</td><td class="tag">guide</td><td>.pdf</td><td><span class="dl-btn">Download</span></td></tr>
+          <tr><td class="name">Antenna tuning guide</td><td class="tag">guide</td><td>.pdf</td><td><span class="dl-btn">Download</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- =================== COVERAGE REPORTING + BASE STATION =================== -->
+<section class="section" id="contribute">
+  <div class="container grid -cols-2">
+    <div class="card reveal" style="padding:36px;">
+      <span class="eyebrow -cyan">Coverage Reporting</span>
+      <h3 style="font-size:1.4rem; margin:10px 0 12px;">Help map the mesh.</h3>
+      <p style="color:var(--color-ink-soft); margin-bottom:18px;">Submit coverage found (or missing), successful message routes, GPS coordinates, elevation, radio and antenna details, plus photos — building a community-driven RF coverage map over time.</p>
+      <a href="#" class="btn -outline-dark">Submit a report</a>
+    </div>
+    <div class="card reveal" style="padding:36px;">
+      <span class="eyebrow -amber">Base Station Program</span>
+      <h3 style="font-size:1.4rem; margin:10px 0 12px;">Have a great spot for a node?</h3>
+      <p style="color:var(--color-ink-soft); margin-bottom:18px;">Mountain cabin, ranch, solar power, reliable internet, high elevation, tower access, or a great rooftop — applications help identify strategic locations for expanding coverage.</p>
+      <a href="#" class="btn -outline-dark">Apply to host</a>
+    </div>
+  </div>
+</section>
+
+<!-- =================== NETWORK STATUS =================== -->
+<section class="section -dark" id="status">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow -on-dark">Network Status</span>
+      <h2>Live from the mesh.</h2>
+    </div>
+    <div class="status-grid reveal">
+      <div class="status-cell"><div class="v">128</div><div class="l">Nodes online</div></div>
+      <div class="status-cell"><div class="v">2,340</div><div class="l">Messages today</div></div>
+      <div class="status-cell"><div class="v">14</div><div class="l">Repeaters</div></div>
+      <div class="status-cell"><div class="v">6</div><div class="l">Infrastructure stations</div></div>
+      <div class="status-cell"><div class="v">3.2</div><div class="l">Avg. hop count</div></div>
+      <div class="status-cell"><div class="v">41km</div><div class="l">Longest successful route</div></div>
+    </div>
+    <p style="margin-top:16px; font-size:0.82rem; color:var(--color-on-dark-soft);">Sample dashboard — will connect to live MQTT gateway data once deployed.</p>
+  </div>
+</section>
+
+<!-- =================== LEARN =================== -->
+<section class="section" id="learn">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Learn</span>
+      <h2>Understand the tech behind the mesh.</h2>
+    </div>
+    <div class="accordion reveal">
+      <details open>
+        <summary>Fundamentals<span class="plus">+</span></summary>
+        <div class="topics">
+          <span>What is Meshtastic?</span><span>How LoRa works</span><span>Routing &amp; hop limits</span><span>Encryption</span><span>GPS</span><span>Channel design</span>
+        </div>
+      </details>
+      <details>
+        <summary>Power &amp; hardware<span class="plus">+</span></summary>
+        <div class="topics">
+          <span>Battery systems</span><span>Solar power</span><span>RF propagation</span><span>Antenna fundamentals</span><span>Lightning protection</span><span>Weatherproof installations</span>
+        </div>
+      </details>
+      <details>
+        <summary>Regulations &amp; etiquette<span class="plus">+</span></summary>
+        <div class="topics">
+          <span>Canadian regulations</span><span>Responsible radio use</span>
+        </div>
+      </details>
+      <details>
+        <summary>Build guides<span class="plus">+</span></summary>
+        <div class="topics">
+          <span>Solar repeater</span><span>Backpack node</span><span>Vehicle installation</span><span>Home base station</span><span>Pole mounting</span><span>Battery sizing</span><span>Waterproof enclosures</span><span>Lightning arrestors</span>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- =================== VOLUNTEER + RECOGNITION =================== -->
+<section class="section -alt" id="volunteer">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow -cyan">Volunteer</span>
+      <h2>Built by the community that uses it.</h2>
+      <p>No paid tiers — just recognition for showing up and contributing.</p>
+    </div>
+    <div class="chip-cloud reveal" style="margin-bottom:44px;">
+      <span class="chip">RF planners</span>
+      <span class="chip">Software developers</span>
+      <span class="chip">Documentation writers</span>
+      <span class="chip">Hardware testers</span>
+      <span class="chip">Infrastructure hosts</span>
+      <span class="chip">Trail coverage testers</span>
+      <span class="chip">Drone photographers</span>
+      <span class="chip">GIS volunteers</span>
+    </div>
+
+    <div class="tier-grid reveal">
+      <div class="tier"><h4>Guest</h4><ul><li>View content</li><li>Download guides</li></ul></div>
+      <div class="tier"><h4>Registered</h4><ul><li>Submit reports</li><li>Comment</li><li>Manage nodes</li><li>Save preferences</li></ul></div>
+      <div class="tier"><h4>Infrastructure Host</h4><ul><li>Manage hosted stations</li><li>Infrastructure tools</li></ul></div>
+      <div class="tier"><h4>Moderator</h4><ul><li>Review reports</li><li>Maintain map quality</li></ul></div>
+      <div class="tier"><h4>Administrator</h4><ul><li>Site &amp; network management</li></ul></div>
+    </div>
+    <p style="margin-top:20px; font-size:0.85rem; color:var(--color-ink-soft);">Recognition badges — Infrastructure Host, Explorer, Coverage Mapper, Documentation Contributor, Community Supporter — acknowledge contribution. They are never paid membership tiers, and the network itself always remains free for everyone.</p>
+  </div>
+</section>
+
+<!-- =================== FUTURE FEATURES =================== -->
+<section class="section" id="future">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow -amber">On the Roadmap</span>
+      <h2>Where CosmicNET is headed.</h2>
+    </div>
+    <div class="grid -cols-3 reveal">
+      <div class="future-card">
+        <span class="tag">Mapping</span>
+        <h4>Community coverage heatmap</h4>
+        <p>Built entirely from user-submitted coverage reports.</p>
+      </div>
+      <div class="future-card">
+        <span class="tag">Live view</span>
+        <h4>Live packet viewer</h4>
+        <p>Visualize packets hopping across the network in real time.</p>
+        <div class="route-anim">Node A <span class="arrow">→</span> Node B <span class="arrow">→</span> Node C <span class="arrow">→</span> Destination</div>
+      </div>
+      <div class="future-card">
+        <span class="tag">Planning</span>
+        <h4>RF coverage predictor</h4>
+        <p>Estimate likely communication range using terrain, elevation, antenna height, and power level.</p>
+      </div>
+      <div class="future-card">
+        <span class="tag">Planning</span>
+        <h4>Relay planning tool</h4>
+        <p>Suggests optimal new infrastructure locations based on terrain and existing coverage.</p>
+      </div>
+      <div class="future-card">
+        <span class="tag">Developers</span>
+        <h4>Public API</h4>
+        <p>Build dashboards, mobile apps, coverage analysis, and community tools on top of CosmicNET.</p>
+      </div>
+      <div class="future-card">
+        <span class="tag">Safety</span>
+        <h4>Outdoor safety hub</h4>
+        <p>Trip planning, wildfire awareness, emergency checklists, gear recommendations, and mountain weather links.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== CTA =================== -->
+<section class="section -tight">
+  <div class="container">
+    <div class="cta-banner reveal">
+      <div>
+        <h3>Ready to strengthen the mesh?</h3>
+        <p>Grab a radio, load the config, and join neighbours already relaying messages across the foothills.</p>
+      </div>
+      <div class="btn-row">
+        <a href="#join" class="btn -primary">Get Started</a>
+        <a href="#map" class="btn -ghost">Explore Coverage</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- =================== FOOTER =================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="assets/images/logo.svg" alt="CosmicNET">
+        <p>A free, community-built Meshtastic network connecting Alberta's foothills and mountains — one node at a time.</p>
+      </div>
+      <div>
+        <h5>Network</h5>
+        <ul>
+          <li><a href="#map">Coverage map</a></li>
+          <li><a href="#roadmap">Coverage goals</a></li>
+          <li><a href="#status">Network status</a></li>
+          <li><a href="#contribute">Base station program</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Safety</h5>
+        <ul>
+          <li><a href="#sar">Search &amp; rescue support</a></li>
+          <li><a href="#privacy">Privacy &amp; security</a></li>
+          <li><a href="#future">Outdoor safety hub</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Resources</h5>
+        <ul>
+          <li><a href="#downloads">Downloads</a></li>
+          <li><a href="#learn">Learn</a></li>
+          <li><a href="#learn">Build guides</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Community</h5>
+        <ul>
+          <li><a href="#volunteer">Volunteer</a></li>
+          <li><a href="#contribute">Coverage reporting</a></li>
+          <li><a href="https://github.com/" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> CosmicNET. Free, forever, for everyone.</span>
+      <span>Not an emergency dispatch system. Always carry proper safety equipment in the backcountry.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
